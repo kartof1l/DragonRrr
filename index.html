@@ -4,6 +4,42 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>Dragon Rrr</title>
+<script>
+(function(){
+  var P=8766,H=location.hostname||"127.0.0.1";
+  try{var x=new XMLHttpRequest();x.open("GET","config.json",false);x.send(null);
+    if(x.status>=200&&x.status<300){var c=JSON.parse(x.responseText);if(c&&c.wsPort)P=c.wsPort;}}catch(e){}
+  var N=window.WebSocket;
+  function W(u,p){var s=String(u);
+    if(s.indexOf("ws://")===0||s.indexOf("wss://")===0){s="ws://"+H+":"+P+"/";}
+    return (p===undefined)?new N(s):new N(s,p);}
+  W.prototype=N.prototype;W.CONNECTING=0;W.OPEN=1;W.CLOSING=2;W.CLOSED=3;
+  window.WebSocket=W;
+})();
+function __boot(msg){
+  try{
+    var d=document.getElementById("__boot");
+    if(!d){d=document.createElement("div");d.id="__boot";
+      d.style.cssText="position:fixed;left:12px;right:12px;bottom:12px;z-index:99999;background:#2a0d02;"+
+      "color:#ffd7c2;border:1px solid #ff5a5a;border-radius:12px;padding:12px 14px;"+
+      "font:12px/1.5 Consolas,monospace;white-space:pre-wrap;max-height:44vh;overflow:auto";
+      (document.body||document.documentElement).appendChild(d);}
+    d.textContent=msg;
+  }catch(e){}
+}
+window.addEventListener("error",function(ev){
+  __boot("JS ERROR: "+(ev.message||"")+"\n"+(ev.filename||"")+":"+(ev.lineno||0)+
+    "\n"+((ev.error&&ev.error.stack)||""));
+});
+window.addEventListener("DOMContentLoaded",function(){
+  setTimeout(function(){
+    var v=document.getElementById("startVeil"),c=document.getElementById("stage");
+    var ok=v&&getComputedStyle(v).display!=="none"&&c&&c.width>0;
+    if(!ok)__boot("BOOT CHECK FAILED\nstartVeil="+(!!v)+" canvas="+(c?c.width+"x"+c.height:"none")+
+      "\nURL="+location.href+"\nUA="+navigator.userAgent);
+  },1500);
+});
+</script>
 <style>
 :root{
 --abyss:#04070f;--deep:#081226;--frost:#0e2247;--surface:#132a55;--overlay:#0c1830;
@@ -68,7 +104,6 @@ text-shadow:0 0 8px rgba(255,210,63,.9)}
 width:min(960px,calc(100% - 24px));display:flex;flex-direction:column;gap:8px;align-items:center}
 .hint{font-size:11.5px;color:var(--cool);background:rgba(4,7,15,.86);padding:6px 15px;border-radius:999px;
 border:1px solid var(--line);text-align:center;line-height:1.35;max-width:100%}
-.hint b{color:var(--gold)}
 .dock{width:100%;display:flex;gap:13px;padding:11px 13px;border-radius:21px;
 background:linear-gradient(135deg,rgba(19,42,85,.97),rgba(8,18,38,.97));
 border:1px solid var(--line);box-shadow:var(--sh);transition:.25s}
@@ -465,6 +500,7 @@ saved:"\u0421\u043e\u0445\u0440\u0430\u043d\u0435\u043d\u043e \u2714",
 listenIdle:"\u043c\u0438\u043a\u0440\u043e\u0444\u043e\u043d \u0432\u044b\u043a\u043b",listenWait:"\u0436\u0434\u0443 \u0441\u043b\u043e\u0432\u043e",
 listenRec:"\u0441\u043b\u0443\u0448\u0430\u044e \u0441\u043b\u043e\u0432\u043e",listenAuto:"\u0430\u0432\u0442\u043e\u043f\u0440\u043e\u0441\u043b\u0443\u0448\u0438\u0432\u0430\u043d\u0438\u0435",
 listenVosk:"Vosk \u0433\u043e\u0442\u043e\u0432",
+noModel:"\u041c\u043e\u0434\u0435\u043b\u044c \u043d\u0435 \u043d\u0430\u0439\u0434\u0435\u043d\u0430 \u2014 \u0436\u043c\u0438 \u00ab\u0412\u0440\u0443\u0447\u043d\u0443\u044e\u00bb",
 tagIdle:"\u2014",tagListen:"\u0441\u043b\u0443\u0448\u0430\u044e",tagRec:"\u0437\u0430\u043f\u0438\u0441\u044c",tagOk:"\u0437\u0430\u0447\u0451\u0442",
 tagMiss:"\u043c\u0438\u043c\u043e",tagGrowl:"\u0440\u044b\u0447\u0430\u043d\u0438\u0435",tagSil:"\u0442\u0438\u0448\u0438\u043d\u0430",
 accepted:"\u0417\u0430\u0447\u0442\u0435\u043d\u043e: ",fullTank:"\u041f\u043e\u043b\u043d\u044b\u0439 \u0431\u0430\u043a! ",wellDone:" \u2014 \u043c\u043e\u043b\u043e\u0434\u0435\u0446!",
@@ -618,7 +654,6 @@ help:function(kind){return this.play("help_"+kind);},
 wordSfx:function(){if(this.play("correct"))return true;Snd.word();return false;},
 fullSfx:function(){if(this.play("success"))return true;Snd.full();return false;}};
 
-/* ===== trill analyser: rejects vowels / shouting, accepts only rolled R ===== */
 function makeCore(){
   var N=512,env=new Float32Array(N),ei=0,fill=0;
   function clamp01(v){return v<0?0:v>1?1:v;}
@@ -630,7 +665,6 @@ function makeCore(){
       if(M<64)return zero;
       var a=new Float32Array(M);
       for(i=0;i<M;i++)a[i]=env[(ei-M+i+N)%N];
-      /* smooth away glottal ripple so pitch cannot fake a trill */
       var sm=new Float32Array(M);
       for(i=0;i<M;i++){
         var p=a[i>0?i-1:0],q=a[i],r=a[i<M-1?i+1:M-1];
@@ -713,7 +747,6 @@ update:function(dt){
   var s=0;for(var i=0;i<this.td.length;i++){var v=(this.td[i]-128)/128;s+=v*v;}
   this.level=lp(this.level,cl(Math.sqrt(s/this.td.length)*5.5,0,1),cl(dt*20,0,1));
   this.score=lp(this.score,this.raw,cl(dt*17,0,1));
-  /* roar is muted while the word recogniser is listening */
   if(Vosk.rec){this.gate=false;this.above=0;this.below=0;return;}
   var th=this.th();
   if(!this.gate){if(this.score>th)this.above+=dt;else this.above=Math.max(0,this.above-dt*.8);
@@ -731,13 +764,14 @@ end:function(){var was=Vosk.rec;Vosk.end();this.mode=null;this.tap=false;
 auto:function(){if(this.mode||Vosk.rec)return;
   var now=performance.now();if(now-this.lastAuto<1400)return;this.lastAuto=now;this.begin("auto");}};
 
-var Vosk={ws:null,ready:false,rec:false,carry:[],fails:0,
+var Vosk={ws:null,ready:false,rec:false,carry:[],fails:0,noModel:false,
 connect:function(){var self=this;return new Promise(function(res){
   if(self.ws&&self.ready){res(true);return;}
   try{
     var ws=new WebSocket("ws://localhost:8766/");self.ws=ws;ws.binaryType="arraybuffer";var done=false;
     function fin(v){if(done)return;done=true;res(v);}
     ws.onmessage=function(ev){var d;try{d=JSON.parse(ev.data);}catch(e){return;}
+      if(d.status==="no_model"){self.noModel=true;self.ready=false;fin(false);return;}
       if(d.status==="ready"){self.ready=true;fin(true);return;}
       if(d.partial&&d.partial.partial){if(self.rec)setLine(d.partial.partial,"rec",L.tagListen);return;}
       if(d.final){var t=(d.final.text||"").trim();if(t)self.verdict(t);}};
@@ -758,7 +792,7 @@ feed:function(ch,inRate){
 begin:function(){var self=this;
   if(!Mic.on){toast(L.micDenied,"bad");return Promise.resolve(false);}
   return this.connect().then(function(ok){
-    if(!ok){toast(L.noServer,"bad");showManual();return false;}
+    if(!ok){toast(self.noModel?L.noModel:L.noServer,"bad");showManual();return false;}
     self.carry=[];self.rec=true;
     try{self.ws.send(JSON.stringify({action:"reset"}));}catch(e){}
     setLine("\u2026","rec",L.tagRec);return true;});},
