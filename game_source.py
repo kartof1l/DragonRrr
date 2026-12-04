@@ -63,28 +63,8 @@ HTML = r"""<!DOCTYPE html>
   W.prototype=N.prototype;W.CONNECTING=0;W.OPEN=1;W.CLOSING=2;W.CLOSED=3;
   window.WebSocket=W;
 })();
-function __boot(msg){
-  try{
-    var d=document.getElementById("__boot");
-    if(!d){d=document.createElement("div");d.id="__boot";
-      d.style.cssText="position:fixed;left:12px;right:12px;bottom:12px;z-index:99999;background:#2a0d02;"+
-      "color:#ffd7c2;border:1px solid #ff5a5a;border-radius:12px;padding:12px 14px;"+
-      "font:12px/1.5 Consolas,monospace;white-space:pre-wrap;max-height:44vh;overflow:auto";
-      (document.body||document.documentElement).appendChild(d);}
-    d.textContent=msg;
-  }catch(e){}
-}
 window.addEventListener("error",function(ev){
-  __boot("JS ERROR: "+(ev.message||"")+"\n"+(ev.filename||"")+":"+(ev.lineno||0)+
-    "\n"+((ev.error&&ev.error.stack)||""));
-});
-window.addEventListener("DOMContentLoaded",function(){
-  setTimeout(function(){
-    var v=document.getElementById("startVeil"),c=document.getElementById("stage");
-    var ok=v&&getComputedStyle(v).display!=="none"&&c&&c.width>0;
-    if(!ok)__boot("BOOT CHECK FAILED\nstartVeil="+(!!v)+" canvas="+(c?c.width+"x"+c.height:"none")+
-      "\nURL="+location.href+"\nUA="+navigator.userAgent);
-  },1500);
+  try{console.error("[DragonRrr]",ev.message,ev.filename,ev.lineno);}catch(e){}
 });
 </script>
 <style>

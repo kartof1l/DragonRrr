@@ -4,6 +4,7 @@
 
 ## What's new
 
+- Removed the debug overlay that could cover the game interface (it was a false-positive boot check).
 - Victory plays `assets/win.mp3`; a generated `win.wav` fanfare is used when the file is absent.
 - Every rescued friend now speaks, including the girl (`free_girl.mp3` or `girl.mp3`).
 - Sound cabinet lists every role with a test button and a re-read button.
