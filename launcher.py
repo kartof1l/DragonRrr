@@ -32,6 +32,7 @@ T = {
  "offline":"\u0420\u0430\u0441\u043f\u043e\u0437\u043d\u0430\u0432\u0430\u043d\u0438\u0435 \u0432\u044b\u043a\u043b\u044e\u0447\u0435\u043d\u043e \u2014 \u0438\u0433\u0440\u0430 \u0440\u0430\u0431\u043e\u0442\u0430\u0435\u0442 \u0441 \u043a\u043d\u043e\u043f\u043a\u043e\u0439 \u00ab\u0412\u0440\u0443\u0447\u043d\u0443\u044e\u00bb",
 }
 MODEL_URL = "https://alphacephei.com/vosk/models/vosk-model-small-ru-0.22.zip"
+VER = "1.2"
 
 _lf = None
 def log(m):
@@ -197,7 +198,7 @@ def panel():
     head.create_oval(40, 46, 52, 62, fill="#fff6e2", outline="")
     head.create_oval(60, 24, 70, 34, fill="#3fe0ff", outline="")
     head.create_text(86, 36, anchor="w", text=T["title"], fill=GOLD, font=("Segoe UI", 15, "bold"))
-    head.create_text(86, 60, anchor="w", text=T["run"], fill=COOL, font=("Segoe UI", 9))
+    head.create_text(86, 60, anchor="w", text=T["run"]+"  \u00b7  v"+VER, fill=COOL, font=("Segoe UI", 9))
     body = tk.Frame(root, bg=BG); body.pack(fill="both", expand=True, padx=18, pady=(10, 14))
     url_v = tk.StringVar(value="..."); mdl_v = tk.StringVar(value=T["model"]+": "+T["load"]); sta_v = tk.StringVar(value="")
     tk.Label(body, textvariable=url_v, bg=BG, fg="#3fe0ff", font=("Consolas", 10), anchor="w").pack(fill="x")
