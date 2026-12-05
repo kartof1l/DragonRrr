@@ -1,4 +1,4 @@
-# DragonRrr 1.6
+# DragonRrr 1.7
 
 ДРАКОНЧИК РРР — Распакуй папку целиком и запусти DragonRrr.exe
 
@@ -12,7 +12,7 @@
 
 ## Install
 
-1. Download `DragonRrr-1.6-portable.zip`.
+1. Download `DragonRrr-1.7-portable.zip`.
 2. Unzip the whole folder (do not move the exe out of it).
 3. Run `DragonRrr.exe` - the game opens in your browser by itself.
 4. Keep the small launcher window open while playing.
