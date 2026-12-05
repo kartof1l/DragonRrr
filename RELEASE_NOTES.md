@@ -1,32 +1,12 @@
-# DragonRrr 1.2
+DragonRrr 1.5 — категории логопеда
 
-ДРАКОНЧИК РРР — Распакуй папку целиком и запусти DragonRrr.exe
+Новое:
+- Кнопка + справа от фильтров создаёт свою категорию (сколько угодно): «Проблемная Р», «С», «Щ», «Шипящие» — любое название.
+- У категории есть необязательная буква — она подсвечивается в слове на карточке.
+- Переименование, удаление и счётчик слов прямо в списке категорий.
+- Селектор «Пул слов» на карточке: выбираешь категорию — выпадают только её слова. Работает прямо во время игры.
+- Каждому слову можно назначить категорию в списке; при добавлении слова категория выбирается сразу.
+- Экспорт/импорт переносит и слова, и категории между компьютерами.
+- Если в категории пусто — игра предупреждает и берёт весь набор, чтобы не застрять.
 
-## What's new
-
-- Removed the debug overlay that could cover the game interface (it was a false-positive boot check).
-- Victory plays `assets/win.mp3`; a generated `win.wav` fanfare is used when the file is absent.
-- Every rescued friend now speaks, including the girl (`free_girl.mp3` or `girl.mp3`).
-- Sound cabinet lists every role with a test button and a re-read button.
-- Victory confetti, and a guard that prevents a level from being skipped.
-- Launcher panel shows the build version.
-
-## Install
-
-1. Download `DragonRrr-1.2-portable.zip`.
-2. Unzip the whole folder (do not move the exe out of it).
-3. Run `DragonRrr.exe` - the game opens in your browser by itself.
-4. Keep the small launcher window open while playing.
-
-No Python, no internet, no administrator rights. Microphone required.
-
-## Controls
-
-| Action | Input |
-| --- | --- |
-| Fire breath | hold left mouse on the scene, hold `R`, or roll `Rrrrr` into the mic |
-| Say the word | `Space` (hold = push-to-talk, tap = toggle) or the pink button |
-| Therapist confirm | manual button |
-| Mute everything | speaker button, top right |
-
-Unsigned build: Windows SmartScreen -> More info -> Run anyway. Source is in this repo.
+Установка: распакуй папку целиком, запусти DragonRrr.exe.
